@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade with Munaaf - Market Insights & Price Action Hub</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1664637088736733');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1664637088736733&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #071120;
+      --bg-card: rgba(255, 255, 255, 0.98);
+      --text-main: #0b172a;
+      --text-muted: #475569;
+      --brand-navy: #0f2547;
+      --brand-blue: #1d4ed8;
+      --brand-blue-soft: rgba(29, 78, 216, 0.08);
+      --emerald-1: #10b981;
+      --emerald-2: #059669;
+      --emerald-3: #047857;
+      --border-light: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(29, 78, 216, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #0d1d36 0%, #071120 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Trading Grid Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .terminal-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 22px 20px 22px;
+      text-align: center;
+      box-shadow:
+        0 25px 60px -12px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+      overflow: hidden;
+    }
+
+    /* Top Accent Strip */
+    .terminal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #1d4ed8, #10b981, #1d4ed8);
+      background-size: 200% 100%;
+      animation: gradientSlide 4s linear infinite;
+    }
+
+    @keyframes gradientSlide {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      border-radius: 50px;
+      padding: 7px 14px;
+      margin-top: 4px;
+      margin-bottom: 22px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald-3);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--emerald-1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Avatar Section */
+    @keyframes avatarPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 12px 28px rgba(29, 78, 216, 0.25);
+      }
+      50% {
+        transform: scale(1.035);
+        box-shadow: 0 16px 36px rgba(16, 185, 129, 0.35);
+      }
+    }
+
+    .avatar-container {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #10b981 100%);
+      animation: avatarPulse 2.8s ease-in-out infinite;
+    }
+
+    .avatar-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3.5px solid #ffffff;
+      display: block;
+      background-color: #e2e8f0;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 30px;
+      height: 30px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    .tagline span {
+      color: var(--brand-blue);
+      font-weight: 700;
+      background: var(--brand-blue-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Stats Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* High-Converting CTA Button */
+    @keyframes ctaPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 12px 26px -4px rgba(5, 150, 105, 0.5);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 18px 34px -4px rgba(16, 185, 129, 0.65);
+      }
+    }
+
+    @keyframes textBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.82; }
+    }
+
+    @keyframes shineSweep {
+      0% { left: -75%; }
+      60%, 100% { left: 130%; }
+    }
+
+    .cta-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      animation: ctaPulse 2.2s ease-in-out infinite;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      animation: shineSweep 3.2s infinite;
+    }
+
+    .cta-button span {
+      animation: textBlink 2s ease-in-out infinite;
+    }
+
+    .cta-button:hover {
+      animation-play-state: paused;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      transform: translateY(-2px);
+    }
+
+    .cta-button:active {
+      transform: scale(0.97);
+    }
+
+    /* Feature Checklist */
+    .checklist {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      text-align: left;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--emerald-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Footer Disclaimer */
+    .footer-note {
+      border-top: 1px solid var(--border-light);
+      padding-top: 13px;
+      font-size: 10.5px;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .agency-tag {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .agency-tag a {
+      color: var(--brand-blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .agency-tag a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="terminal-card">
+    <div class="top-bar">
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        <span>OPEN ACCESS</span>
+      </div>
+      <span>NIFTY &bull; BANKNIFTY &bull; STOCKS</span>
+    </div>
+
+    <div class="avatar-container">
+      <img
+        id="profileImage"
+        src="https://sragancy.site/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-02-at-9.02.58-PM-1.jpeg"
+        alt="Trade with Munaaf"
+      />
+      <div class="avatar-badge" title="Verified Community">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" fill="#1d4ed8"/>
+          <path d="M8 12.2L10.8 15L16.2 9.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <h1 class="brand-name">Trade with Munaaf</h1>
+    <p class="tagline">
+      Trusted <span>Price Action &amp; Chart Analysis</span> community with daily market education
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-value">100% Free</div>
+        <div class="stat-label">Telegram Access</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value">Daily Levels</div>
+        <div class="stat-label">Market Study Charts</div>
+      </div>
+    </div>
+
+    <a
+      id="telegramCta"
+      class="cta-button"
+      href="https://t.me/+T18PtDTRJoI0ZWVl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      </svg>
+      <span>Join Telegram Channel</span>
+    </a>
+
+    <div class="checklist">
+      <div class="check-item">
+        <span class="check-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span>Structured Index &amp; Chart Breakdowns</span>
+      </div>
+      <div class="check-item">
+        <span class="check-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span>Risk Management &amp; Trading Discipline</span>
+      </div>
+      <div class="check-item">
+        <span class="check-circle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span>Transparent &amp; Educational Community</span>
+      </div>
+    </div>
+
+    <footer class="footer-note">
+      <p>Educational purpose only. We are not SEBI registered. No investment or trading advice.</p>
+      <p class="agency-tag">
+        Managed by <a href="https://t.me/+G2yH9PFXXfw1YWQ9" target="_blank" rel="noopener noreferrer">AdEmpire Agency</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const ctaBtn = document.getElementById('telegramCta');
+    let hasInteracted = false;
+
+    ['mousemove', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => { hasInteracted = true; }, { once: true, passive: true });
+    });
+
+    ctaBtn.addEventListener('click', function (e) {
+      if (!e.isTrusted && !hasInteracted) {
+        e.preventDefault();
+        return;
+      }
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead');
+      }
+    });
+  </script>
+
+</body>
+</html>Sz
